@@ -9,7 +9,7 @@ import game_framework
 
 
 boy = None
-bird = None
+bird = []
 
 def handle_events():
     global running
@@ -35,8 +35,9 @@ def init():
     boy = Boy()
     game_world.add_object(boy, 1)
 
-    bird = Bird()
-    game_world.add_object(bird, 1)
+    for i in range(10):
+        bird.append(Bird())
+        game_world.add_object(bird[i], 1)
 
 def update():
     game_world.update()
