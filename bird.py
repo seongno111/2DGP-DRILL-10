@@ -29,6 +29,10 @@ class Idle:
     def do(self):
         self.bird.frame = (self.bird.frame + FRAMES_PER_ACTION * game_framework.frame_time) % 14
         self.bird.x += self.bird.dir * RUN_SPEED_PPS * game_framework.frame_time
+        if self.bird.x > 1550:
+            self.bird.dir = -1
+        elif self.bird.x < 50:
+            self.bird.dir = 1
         pass
 
     def draw(self):
@@ -41,7 +45,7 @@ class Bird:
         self.x, self.y = random.randint(50, 1550), 500 + random.randint(-50, 50)
         self.frame = random.randint(0, 15)
         self.face_dir = 1
-        self.dir = 0
+        self.dir = 1
         if Bird.image == None:
             self.image = load_image('bird_animation.png')
 
