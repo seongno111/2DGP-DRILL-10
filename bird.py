@@ -32,7 +32,7 @@ class Idle:
         pass
 
     def draw(self):
-        self.bird.clip_composite_draw((self.bird.frame%5 - self.bird.frame/3)* 918/5, 506/3*(2-int(self.bird.frame%5)), 100, 100, 0, '', self.bird.x, self.bird.y, 100, 100)
+        self.bird.image.clip_composite_draw(int(918/5)*int(self.bird.frame-5*(int(self.bird.frame//5))), int(506/3)*(2-int(self.bird.frame//5)), int(918/5), int(506/3), 0, '', self.bird.x, self.bird.y, 100, 100)
         pass
 
 class Bird:
@@ -43,7 +43,7 @@ class Bird:
         self.face_dir = 1
         self.dir = 0
         if Bird.image == None:
-            self.image = load_image('bird_animation_sheet.png')
+            self.image = load_image('bird_animation.png')
 
         self.IDLE = Idle(self)
         self.state_machine = StateMachine(
@@ -52,3 +52,12 @@ class Bird:
                 self.IDLE: {}
             }
         )
+    def update(self):
+        self.state_machine.update()
+
+
+    def handle_event(self, event):
+        pass
+
+    def draw(self):
+        self.state_machine.draw()
