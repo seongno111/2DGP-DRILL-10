@@ -33,11 +33,13 @@ class Idle:
             self.bird.dir = -1
         elif self.bird.x < 50:
             self.bird.dir = 1
-        pass
+
 
     def draw(self):
-        self.bird.image.clip_composite_draw(int(918/5)*int(self.bird.frame-5*(int(self.bird.frame//5))), int(506/3)*(2-int(self.bird.frame//5)), int(918/5), int(506/3), 0, '', self.bird.x, self.bird.y, 100, 100)
-        pass
+        if self.bird.dir == 1:
+            self.bird.image.clip_composite_draw(int(918/5)*int(self.bird.frame-5*(int(self.bird.frame//5))), int(506/3)*(2-int(self.bird.frame//5)), int(918/5), int(506/3), 0, '', self.bird.x, self.bird.y, 100, 100)
+        elif self.bird.dir == -1:
+            self.bird.image.clip_composite_draw(int(918/5)*int(self.bird.frame-5*(int(self.bird.frame//5))), int(506/3)*(2-int(self.bird.frame//5)), int(918/5), int(506/3), 0, 'h', self.bird.x, self.bird.y, 100, 100)
 
 class Bird:
     image = None
