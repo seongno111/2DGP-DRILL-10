@@ -5,12 +5,12 @@ from pico2d import *
 import game_framework
 from state_machine import StateMachine
 
-TIME_PER_ACTION = 0.5
+TIME_PER_ACTION = 0.2
 ACTION_PER_TIME = 1.0 / TIME_PER_ACTION
 FRAMES_PER_ACTION = 14
 
 PIXEL_PER_METER = (10.0 / 0.3)  # 10 pixel 30 cm
-RUN_SPEED_KMPH = 40.0  # Km / Hour
+RUN_SPEED_KMPH = 60.0  # Km / Hour
 RUN_SPEED_MPM = (RUN_SPEED_KMPH * 1000.0 / 60.0)
 RUN_SPEED_MPS = (RUN_SPEED_MPM / 60.0)
 RUN_SPEED_PPS = (RUN_SPEED_MPS * PIXEL_PER_METER)
@@ -36,9 +36,9 @@ class Idle:
 
     def draw(self):
         if self.bird.dir == 1:
-            self.bird.image.clip_composite_draw(int(918/5)*int(self.bird.frame-5*(int(self.bird.frame//5))), int(506/3)*(2-int(self.bird.frame//5)), int(918/5), int(506/3), 0, '', self.bird.x, self.bird.y, 100, 100)
+            self.bird.image.clip_composite_draw(int(918/5)*int(self.bird.frame-5*(self.bird.frame//5)), int(506/3)*(2-int(self.bird.frame//5)), int(918/5), int(506/3), 0, '', self.bird.x, self.bird.y, 100, 100)
         elif self.bird.dir == -1:
-            self.bird.image.clip_composite_draw(int(918/5)*int(self.bird.frame-5*(int(self.bird.frame//5))), int(506/3)*(2-int(self.bird.frame//5)), int(918/5), int(506/3), 0, 'h', self.bird.x, self.bird.y, 100, 100)
+            self.bird.image.clip_composite_draw(int(918/5)*int(self.bird.frame-5*(self.bird.frame//5)), int(506/3)*(2-int(self.bird.frame//5)), int(918/5), int(506/3), 0, 'h', self.bird.x, self.bird.y, 100, 100)
 
 class Bird:
     image = None
