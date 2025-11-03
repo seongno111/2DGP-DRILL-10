@@ -1,7 +1,13 @@
 import random
 
 from pico2d import *
+
+import game_framework
 from state_machine import StateMachine
+
+TIME_PER_ACTION = 0.5
+ACTION_PER_TIME = 1.0 / TIME_PER_ACTION
+FRAMES_PER_ACTION = 14
 
 class Idle:
     def __init__(self, bird):
@@ -15,10 +21,11 @@ class Idle:
         pass
 
     def do(self):
+        self.bird.frame = (self.bird.frame + FRAMES_PER_ACTION * game_framework.frame_time) % 14
         pass
 
     def draw(self):
-        self.bird.clip_composite_draw(self.bird.frame * 100, 0, 100, 100, 0, '', self.bird.x, self.bird.y, 100, 100)
+        self.bird.clip_composite_draw((self.bird.frame%5 - self.bird.frame/3)* 918/5, 506/3*(2-int(self.bird.frame%5)), 100, 100, 0, '', self.bird.x, self.bird.y, 100, 100)
         pass
 
 class Bird:
